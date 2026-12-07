@@ -1,0 +1,46 @@
+@model Plan
+
+@{
+    ViewData["Title"] = "Edit Plan";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Edit Plan</h1>
+        <p class="page-sub">@Model.Name</p>
+    </div>
+</div>
+
+<div class="card-r form-card">
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="form-section">
+            <div class="form-grid">
+                <div class="field">
+                    <label asp-for="Name"></label>
+                    <input asp-for="Name" />
+                    <span asp-validation-for="Name" class="field-error"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Price"></label>
+                    <input asp-for="Price" />
+                    <span asp-validation-for="Price" class="field-error"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="DurationDays"></label>
+                    <input asp-for="DurationDays" />
+                    <span asp-validation-for="DurationDays" class="field-error"></span>
+                </div>
+                <div class="field full">
+                    <label asp-for="Description"></label>
+                    <input asp-for="Description" />
+                    <span asp-validation-for="Description" class="field-error"></span>
+                </div>
+            </div>
+        </div>
+        <div class="form-actions">
+            <a class="btn-r btn-outline-r" asp-action="Index">Cancel</a>
+            <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check-lg"></i> Save</button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,36 @@
+@model Plan
+
+@{
+    ViewData["Title"] = "Plan Details";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">@Model.Name</h1>
+        <p class="page-sub">Plan details</p>
+    </div>
+</div>
+
+<div class="card-r plan-card @(Model.IsActive ? "" : "inactive")" style="max-width:480px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <h2 class="plan-name">@Model.Name</h2>
+        @if (Model.IsActive)
+        {
+            <span class="badge-r badge-ok">Active</span>
+        }
+        else
+        {
+            <span class="badge-r badge-mute">Inactive</span>
+        }
+    </div>
+    <div class="plan-price">@Model.Price.ToString("N0")<small>EGP</small></div>
+    <div class="plan-meta"><i class="bi bi-calendar-range"></i> @Model.DurationDays days</div>
+    <p class="plan-desc">@Model.Description</p>
+    <div class="card-foot">
+        @if (Model.IsActive)
+        {
+            <a class="btn-r btn-outline-r btn-sm-r" asp-action="Edit" asp-route-id="@Model.Id"><i class="bi bi-pencil"></i> Edit</a>
+        }
+        <a class="btn-r btn-outline-r btn-sm-r" asp-action="Index"><i class="bi bi-arrow-left"></i> Back to Plans</a>
+    </div>
+</div>
